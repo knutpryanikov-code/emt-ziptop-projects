@@ -25,8 +25,16 @@ npm run deploy:prod
 
 ## Секреты CI (GitHub → Settings → Secrets)
 
-- `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` — статические ключи сервисного
-  аккаунта Yandex Cloud с правами только на запись в целевые бакеты.
+Добавьте два секрета в **Settings → Secrets and variables → Actions → New repository secret**:
+
+| Name | Value |
+| --- | --- |
+| `S3_ACCESS_KEY_ID` | статический ключ сервисного аккаунта Yandex Cloud |
+| `S3_SECRET_ACCESS_KEY` | секрет статического ключа |
+
+Подробный пошаговый гайд: [docs/ci-secrets.md](./docs/ci-secrets.md) —
+создание сервисного аккаунта с минимальными правами (`storage.uploader` + `storage.viewer`),
+генерация ключей, ротация.
 
 ## Цели
 
