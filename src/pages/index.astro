@@ -1,34 +1,19 @@
 ---
-import { withBase, mainSite } from '../lib/paths';
-import '../styles/global.css';
+import Layout from "../layouts/Layout.astro";
+import T from "../components/T.astro";
+import { withBase } from "../lib/paths";
 ---
-
-<html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Проекты — ЗИПТОП</title>
-  </head>
-  <body class="bg-[#f1f3f6] text-[#142236]">
-    <header class="bg-[#142236] text-white px-6 py-4">
-      <nav class="max-w-5xl mx-auto flex gap-6 text-sm">
-        <a href={mainSite('/ru/index.html')} class="hover:text-white/80">Русский</a>
-        <a href={mainSite('/zh/index.html')} class="hover:text-white/80">中文</a>
-        <a href={mainSite('/подключиться')} class="hover:text-white/80">Подключиться</a>
-      </nav>
-    </header>
-
-    <main class="max-w-5xl mx-auto px-6 py-12">
-      <h1 class="text-3xl font-bold mb-2">Проекты</h1>
-      <p class="mb-8 text-[#142236]/70">
-        Это страница проектов от наших партнёров
-      </p>
-      <a
-        href={withBase('/example-project/')}
-        class="inline-block bg-[#801019] text-white px-5 py-2.5 rounded"
-      >
-        Пример карточки проекта
-      </a>
-    </main>
-  </body>
-</html>
+<Layout title={{ ru: "Проекты", zh: "项目" }}>
+  <section class="trade-wrap py-12">
+    <h1 class="text-3xl font-bold mb-2"><T ru="Проекты" zh="项目" /></h1>
+    <p class="mb-8 text-[#142236]/75">
+      <T ru="Это страница проектов от наших партнёров" zh="这是来自我们合作伙伴的项目页面" />
+    </p>
+    <a
+      href={withBase("/example-project/")}
+      class="trade-button"
+    >
+      <T ru="Пример карточки проекта" zh="项目详情示例" />
+    </a>
+  </section>
+</Layout>
