@@ -81,7 +81,7 @@ const menu = [
       document.documentElement.lang = locale === "zh" ? "zh-CN" : "ru";
       const title = document.querySelector("title");
       if (title?.dataset.ru) title.textContent = `${(locale === "zh" ? title.dataset.zh : title.dataset.ru) || title.dataset.ru} · ЗИПТОП`;
-      const desc = document.querySelector<HTMLMetaElement>("meta[name="description"]");
+      const desc = document.querySelector<HTMLMetaElement>('meta[name="description"]');
       if (desc?.dataset.ru) desc.content = (locale === "zh" ? desc.dataset.zh : desc.dataset.ru) || desc.dataset.ru;
     };
     const getLanguage = (): "ru" | "zh" => (document.documentElement.dataset.lang === "zh" ? "zh" : "ru");
