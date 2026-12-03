@@ -1,46 +1,67 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import T from '../components/T.astro';
-import { withBase } from '../lib/paths';
+import { withBase, mainSite } from '../lib/paths';
 import { projects } from '../data/projects';
 ---
 
-<Layout title={{ ru: 'Проекты', zh: '项目' }}>
-  <section class="trade-wrap py-12">
-    <h1 class="text-3xl font-bold mb-2"><T ru="Проекты" zh="项目" /></h1>
-    <p class="mb-8 text-[#142236]/75">
-      <T ru="Это страница проектов от наших партнёров" zh="这是来自我们合作伙伴的项目页面" />
-    </p>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Проекты — ЗИПТОП</title>
+  </head>
+  <body class="bg-[#f1f3f6] text-[#142236]">
+    <header class="bg-[#142236] text-white px-6 py-4">
+      <nav class="max-w-5xl mx-auto flex gap-6 text-sm">
+        <a href={mainSite('/ru/index.html')} class="hover:text-white/80">Русский</a>
+        <a href={mainSite('/zh/index.html')} class="hover:text-white/80">中文</a>
+        <a href={mainSite('/подключиться')} class="hover:text-white/80">Подключиться</a>
+      </nav>
+    </header>
 
-    <ul class="flex flex-col gap-10">
-      {projects.map((p, i) => (
-        <li class="flex flex-col md:flex-row gap-6 items-start">
-          <img
-            src={withBase(p.image)}
-            alt={p.name}
-            width="300"
-            height="200"
-            decoding="async"
-            loading={i === 0 ? 'eager' : 'lazy'}
-            class="w-full md:w-[300px] aspect-[3/2] object-cover rounded bg-[#111d2e]/5 shrink-0"
-          />
-          <div>
-            <h2 class="text-xl font-bold mb-2">
-              {p.slug
-                ? <a href={withBase(`/${p.slug}/`)} class="hover:text-[#801019]">{p.name}</a>
-                : p.name}
-            </h2>
-            <p class="mb-3 text-[#142236]/75">{p.description}</p>
-            <div class="flex flex-wrap gap-2">
-              {p.badges.map((b) => (
-                <span class="px-3 py-1 text-xs rounded-full bg-[#142236] text-[#f1f3f6]">
-                  {b}
-                </span>
-              ))}
+    <main class="max-w-5xl mx-auto px-6 py-12">
+      <h1 class="text-3xl font-bold mb-8">Проекты</h1>
+
+      <!-- Вертикальный список: фото + текст рядом на desktop, столбиком на mobile (§5) -->
+      <ul class="flex flex-col gap-10">
+        {projects.map((p, i) => (
+          <li class="flex flex-col md:flex-row gap-6 items-start">
+            <img
+              src={withBase(p.image)}
+              alt={p.name}
+              width="300"
+              height="200"
+              decoding="async"
+              loading={i === 0 ? 'eager' : 'lazy'}
+              class="w-full md:w-[300px] aspect-[3/2] object-cover rounded bg-[#111d2e]/5"
+            />
+            <div>
+              <h2 class="text-xl font-bold mb-2">
+                {p.slug
+                  ? <a href={withBase(`/${p.slug}/`)} class="hover:text-[#801019]">{p.name}</a>
+                  : p.name}
+              </h2>
+              <p class="mb-3 text-[#142236]/75">{p.description}</p>
+              <div class="flex flex-wrap items-center gap-2">
+                {p.badges.map((b) => (
+                  <span class="px-3 py-1 text-xs rounded-full bg-[#142236] text-[#f1f3f6]">
+                    {b}
+                  </span>
+                ))}
+                {p.url && (
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-sm font-medium text-[#801019] hover:underline"
+                  >
+                    {p.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} ↗
+                  </a>
+                )}
+              </div>
             </div>
-          </div>
-        </li>
-      ))}
-    </ul>
-  </section>
-</Layout>
+          </li>
+        ))}
+      </ul>
+    </main>
+  </body>
+</html>

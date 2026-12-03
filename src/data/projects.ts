@@ -5,27 +5,31 @@ export interface Project {
   image: string; // путь относительно public/, подставлять через withBase()
   description: string; // 2–3 предложения
   badges: string[]; // 1–3 бейджа: Оборудование / Поставка / Партнёрство / Сертификация
+  /** Внешняя ссылка на живой проект; если null — ссылка не выводится */
+  url: string | null;
 }
 
 export const projects: Project[] = [
   {
     slug: 'noga-dog',
     name: 'Нога дог',
-    image: '/images/projects/noga-dog.webp',
+    image: '/images/projects/noga-dog.svg',
     description:
       'Нога, о которой мечтает каждая собака (и кошка). ' +
       'Пока вы сидите с чашкой кофе, Йорк ищет, обо что бы потереться. ' +
       'Теперь есть отдельная нога для этого. Чесалка, массажёр и стачиватель ' +
       'когтей — в одном устройстве. Ваши штаны скажут спасибо.',
     badges: ['Оборудование'],
+    url: 'https://nogadog.kimi.page/',
   },
   {
     slug: 'АвтоИмпортАналитика',
     name: 'АвтоИмпорт Аналитика',
-    image: '/images/projects/avtoimport-analitika.webp',
+    image: '/images/projects/avtoimport-analitika.svg',
     description:
-      'АвтоИмпорт — аналитика рентабильности ввоза автомобилей в РФ ' +
+      'АвтоИмпорт — аналитика рентабельности ввоза автомобилей в РФ ' +
       'из-за рубежа и сравнение цен на внутреннем рынке.',
     badges: ['Поставка'],
+    url: 'https://auai.kimi.page/',
   },
 ];

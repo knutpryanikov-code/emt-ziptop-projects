@@ -39,7 +39,18 @@ const project = projects.find((p) => p.slug === 'АвтоИмпортАнали�
         ))}
       </div>
 
-      <p class="text-lg leading-relaxed max-w-3xl">{project.description}</p>
+      <p class="text-lg leading-relaxed max-w-3xl mb-8">{project.description}</p>
+
+      {project.url && (
+        <a
+          href={project.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block bg-[#801019] text-[#f1f3f6] px-6 py-3 rounded font-medium hover:opacity-90"
+        >
+          Открыть проект ↗
+        </a>
+      )}
     </main>
   </body>
 </html>
