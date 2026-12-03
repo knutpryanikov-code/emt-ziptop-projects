@@ -37,7 +37,7 @@
 .trade-site > header, .trade-site > footer { flex-shrink: 0; }
 
 .trade-wrap { width: min(1200px, calc(100% - 64px)); margin-inline: auto; }
-.trade-header { background: #fff; }
+.trade-header { background: var(--trade-paper); }
 .trade-header-inner { min-height: 83px; display: flex; align-items: center; gap: clamp(20px, 5vw, 80px); }
 .trade-brand { flex: none; display: inline-flex; align-items: center; min-height: 48px; }
 .trade-brand img { width: 157px; height: auto; }
