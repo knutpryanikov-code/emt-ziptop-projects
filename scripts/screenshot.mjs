@@ -20,6 +20,8 @@ const TARGETS = [
   { file: 'noga-dog.jpg', url: 'https://nogadog.kimi.page/' },
   { file: 'auai.jpg', url: 'https://auai.kimi.page/' },
   { file: 'tishedog.jpg', url: 'https://tishedog.kimi.page/' },
+  { file: 'umnik.jpg', url: 'https://umnik.kimi.page/' },
+  { file: 'ziptop-eco.jpg', url: 'https://ziptop.kimi.page/' },
 ];
 
 // Идемпотентно: если chromium уже установлен, команда завершается быстро

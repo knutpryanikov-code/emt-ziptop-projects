@@ -54,4 +54,24 @@ export const projects: Project[] = [
     badges: ['Оборудование'],
     url: 'https://tishedog.kimi.page/',
   },
+  {
+    slug: 'Умник-без-кофеина',
+    name: 'Умник без кофеина',
+    image: '/images/projects/umnik.jpg',
+    description:
+      'Умник без кофеина (УМНИКУМ) — ноотропный напиток для концентрации ' +
+      'и ясности ума. Ровная энергия без кофеина, нервозности и откатов.',
+    badges: ['Поставка'],
+    url: 'https://umnik.kimi.page/',
+  },
+  {
+    slug: 'ZIPTOP-Эко-система',
+    name: 'ZIPTOP Эко-система',
+    image: '/images/projects/ziptop-eco.jpg',
+    description:
+      'ZIPTOP Эко-система — каталог запчастей для бытовой техники ' +
+      'в Новосибирске. Единая экосистема проектов и сервисов ЗИПТОП.',
+    badges: ['Партнёрство'],
+    url: 'https://ziptop.kimi.page/',
+  },
 ];
