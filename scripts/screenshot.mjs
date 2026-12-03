@@ -1,15 +1,27 @@
 /**
- * Скриншоты главных страниц живых проектов -> public/images/projects/<slug>.jpg
- * Запускается автоматически в GitHub Actions (screenshots.yml).
- * Для нового проекта добавьте запись в TARGETS и обновите src/data/projects.ts.
+ * Скриншоты главных страниц живых проектов -> public/images/projects/<file>
+ * Вызывается автоматически перед `astro build` (см. package.json -> scripts.build),
+ * поэтому работает в существующем CI build-and-deploy без отдельного workflow.
+ *
+ * Для нового проекта: добавьте запись в TARGETS и обновите src/data/projects.ts.
+ * Локально можно пропустить: SKIP_SCREENSHOTS=1 npm run build
  */
 import { chromium } from 'playwright';
 import { mkdir } from 'node:fs/promises';
+import { execSync } from 'node:child_process';
+
+if (process.env.SKIP_SCREENSHOTS === '1') {
+  console.log('SKIP_SCREENSHOTS=1 — скриншоты пропущены');
+  process.exit(0);
+}
 
 const TARGETS = [
   { file: 'avtoimport-analitika.jpg', url: 'https://auai.kimi.page/' },
   { file: 'noga-dog.jpg', url: 'https://nogadog.kimi.page/' },
 ];
+
+// Идемпотентно: если chromium уже установлен, команда завершается быстро
+execSync('npx playwright install --with-deps chromium', { stdio: 'inherit' });
 
 await mkdir('public/images/projects', { recursive: true });
 
@@ -23,8 +35,8 @@ for (const t of TARGETS) {
     await page.screenshot({ path: `public/images/projects/${t.file}`, type: 'jpeg', quality: 82 });
     console.log(`OK ${t.file} <- ${t.url}`);
   } catch (e) {
-    console.error(`FAIL ${t.url}: ${e.message}`);
-    process.exitCode = 1;
+    // Не роняем сборку: если сайт недоступен, остаётся предыдущий скриншот
+    console.error(`SKIP ${t.url}: ${e.message}`);
   }
 }
 
