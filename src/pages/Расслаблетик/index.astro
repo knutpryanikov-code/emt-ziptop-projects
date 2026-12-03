@@ -1,0 +1,57 @@
+---
+import { withBase, mainSite } from '../../lib/paths';
+import '../../styles/global.css';
+import { projects } from '../../data/projects';
+
+const project = projects.find((p) => p.slug === 'Расслаблетик')!;
+---
+
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{project.name} — Проекты — ЗИПТОП</title>
+  </head>
+  <body class="bg-[#f1f3f6] text-[#142236]">
+    <header class="bg-[#142236] text-white px-6 py-4">
+      <nav class="max-w-5xl mx-auto flex gap-6 text-sm">
+        <a href={withBase('/')} class="hover:text-white/80">← Все проекты</a>
+        <a href={mainSite('/ru/index.html')} class="hover:text-white/80">Русский</a>
+        <a href={mainSite('/zh/index.html')} class="hover:text-white/80">中文</a>
+        <a href={mainSite('/подключиться')} class="hover:text-white/80">Подключиться</a>
+      </nav>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-12">
+      <h1 class="text-3xl font-bold mb-6">{project.name}</h1>
+
+      <img
+        src={withBase(project.image)}
+        alt={project.name}
+        width="960"
+        height="640"
+        decoding="async"
+        class="w-full max-w-3xl aspect-[3/2] object-cover rounded mb-8 bg-[#111d2e]/5"
+      />
+
+      <div class="flex flex-wrap gap-2 mb-6">
+        {project.badges.map((b) => (
+          <span class="px-3 py-1 text-xs rounded-full bg-[#801019] text-[#f1f3f6]">{b}</span>
+        ))}
+      </div>
+
+      <p class="text-lg leading-relaxed max-w-3xl mb-8">{project.description}</p>
+
+      {project.url && (
+        <a
+          href={project.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block bg-[#801019] text-[#f1f3f6] px-6 py-3 rounded font-medium hover:opacity-90"
+        >
+          СМОТРЕТЬ ПРОЕКТ
+        </a>
+      )}
+    </main>
+  </body>
+</html>
