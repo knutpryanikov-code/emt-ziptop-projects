@@ -1,0 +1,5 @@
+---
+interface Props { ru: string; zh: string; }
+const { ru, zh } = Astro.props;
+---
+<span data-lang="ru" lang="ru">{ru}</span><span data-lang="zh" lang="zh-CN">{zh}</span>
