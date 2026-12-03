@@ -20,8 +20,10 @@ npm run deploy:prod
 | `agents.md` | Правила репозитория для AI-агентов (публикация, пути, безопасность) |
 | `astro.config.mjs` | `base: '/проекты'`, статический вывод, Tailwind v4 |
 | `src/lib/paths.ts` | `withBase()` — единственный способ строить внутренние пути |
+| `src/data/projects.ts` | Типизированные данные проектов (agents.md §5) |
+| `public/images/projects/` | Изображения проектов |
 | `scripts/deploy.mjs` | Двухфазный деплой: ассеты → HTML, dry-run, без удалений |
-| `.github/workflows/deploy.yml` | Сборка и публикация по пушу в `main` или вручную (stage/prod) |
+| `.github/workflows/build-and-deploy.yml` | Авто-деплой stage на push; ручной запуск stage/prod + dry_run |
 
 ## Секреты CI (GitHub → Settings → Secrets)
 
