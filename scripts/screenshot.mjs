@@ -22,6 +22,11 @@ const TARGETS = [
   { file: 'tishedog.jpg', url: 'https://tishedog.kimi.page/' },
   { file: 'umnik.jpg', url: 'https://umnik.kimi.page/' },
   { file: 'ziptop-eco.jpg', url: 'https://ziptop.kimi.page/' },
+  { file: 'billiard.jpg', url: 'https://billiard.kimi.page/' },
+  { file: 'rasslabletik.jpg', url: 'https://shtill.kimi.page/' },
+  { file: 'vitamin.jpg', url: 'https://kodex.kimi.page/' },
+  { file: 'vitamin2.jpg', url: 'https://ritmus.kimi.page/' },
+  { file: 'marsai.jpg', url: 'https://marsai.kimi.page/' },
 ];
 
 // Идемпотентно: если chromium уже установлен, команда завершается быстро

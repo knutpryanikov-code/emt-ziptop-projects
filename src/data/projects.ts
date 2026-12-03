@@ -74,4 +74,54 @@ export const projects: Project[] = [
     badges: ['Партнёрство'],
     url: 'https://ziptop.kimi.page/',
   },
+  {
+    slug: 'Бильярд-Премиум',
+    name: 'Бильярд Премиум',
+    image: '/images/projects/billiard.jpg',
+    description:
+      'Бильярд Премиум — инвестиционная презентация бильярдного клуба. ' +
+      'Концепция, экономика и потенциал премиального клуба.',
+    badges: ['Инвестиции'],
+    url: 'https://billiard.kimi.page/',
+  },
+  {
+    slug: 'Расслаблетик',
+    name: 'Расслаблетик',
+    image: '/images/projects/rasslabletik.jpg',
+    description:
+      'Расслаблетик (ШТИЛЬ · STILLA) — будь спокоен и продуктивен. ' +
+      'Спокойствие и фокус без потери эффективности.',
+    badges: ['Поставка'],
+    url: 'https://shtill.kimi.page/',
+  },
+  {
+    slug: 'AI-OS-VITAMIN',
+    name: 'AI-OS-VITAMIN',
+    image: '/images/projects/vitamin.jpg',
+    description:
+      'AI-OS-VITAMIN — ритм, в котором работает твой день. Операционная ' +
+      'система дня: энергия, фокус и распорядок.',
+    badges: ['Поставка'],
+    url: 'https://kodex.kimi.page/',
+  },
+  {
+    slug: 'AI-OS-VITAMIN2',
+    name: 'AI-OS-VITAMIN2',
+    image: '/images/projects/vitamin2.jpg',
+    description:
+      'AI-OS-VITAMIN2 — система дня в 4 банках. Обновлённая версия ' +
+      'витаминной AI-OS: полный цикл поддержки дня.',
+    badges: ['Поставка'],
+    url: 'https://ritmus.kimi.page/',
+  },
+  {
+    slug: 'Зеркальная-жизнь-и-AI',
+    name: 'Зеркальная жизнь и AI',
+    image: '/images/projects/marsai.jpg',
+    description:
+      'Зеркальная жизнь и AI — вторая хиральность: Марс как естественный ' +
+      'биоконтинент. Исследовательский проект о зеркальной биологии и AI.',
+    badges: ['Исследование'],
+    url: 'https://marsai.kimi.page/',
+  },
 ];
