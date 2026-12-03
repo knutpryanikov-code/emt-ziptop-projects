@@ -13,7 +13,7 @@ export const projects: Project[] = [
   {
     slug: 'noga-dog',
     name: 'Нога дог',
-    image: '/images/projects/noga-dog.svg',
+    image: '/images/projects/noga-dog.jpg',
     description:
       'Нога, о которой мечтает каждая собака (и кошка). ' +
       'Пока вы сидите с чашкой кофе, Йорк ищет, обо что бы потереться. ' +
@@ -25,7 +25,7 @@ export const projects: Project[] = [
   {
     slug: 'АвтоИмпортАналитика',
     name: 'АвтоИмпорт Аналитика',
-    image: '/images/projects/avtoimport-analitika.svg',
+    image: '/images/projects/avtoimport-analitika.jpg',
     description:
       'АвтоИмпорт — аналитика рентабельности ввоза автомобилей в РФ ' +
       'из-за рубежа и сравнение цен на внутреннем рынке.',
