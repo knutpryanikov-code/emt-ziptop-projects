@@ -88,3 +88,20 @@ Publishing the extensionless key `проекты` with `Content-Type: text/html;
    - Preserve previously uploaded hashed `проекты/_astro/*` files so users with cached HTML do not hit missing chunks.
 5. **Dry-run first**:
    - Provide a `--dry-run` / plan command that checks remote keys (`head-object`) and reports new, changed, and unchanged objects before writing anything.
+
+## 4. Publishing via GitHub Actions
+
+- **Workflow**: `.github/workflows/build-and-deploy.yml` (`build-and-deploy`). Required repository secrets (`S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`) are already configured.
+- **Automatic stage deploy**: every push to `main` installs dependencies, builds with `PUBLIC_SITE_ORIGIN=https://catalog-mvp.website.yandexcloud.net`, and runs `node scripts/deploy.mjs --target stage`.
+- **Manual / production deploy**: in GitHub go to **Actions → build-and-deploy → Run workflow**, select `target: stage` or `target: prod` (and optionally `dry_run: true` to plan without uploading).
+- **Rules**: never commit secrets, never change `base: '/проекты'`, and never add `--delete` or prune flags to `scripts/deploy.mjs`.
+
+## 5. Projects page layout & content (`/проекты`)
+
+- **Data & media**: keep project records in a typed module (e.g. `src/data/projects.ts`) and images in `public/images/projects/`, always referenced with `withBase('/images/projects/...')`.
+- **List layout**: display projects on `src/pages/index.astro` as a clean **vertical list** of project items (image + text side-by-side on desktop, stacked on mobile).
+- **Required fields per project**:
+  1. **Project name** — clear title (`<h2>`), linking to its static detail page `withBase(`/${project.slug}/`) ` when a detail page exists.
+  2. **Medium-sized image** — `~260–320px` wide on desktop (`aspect-ratio: 3 / 2`, `object-fit: cover`, `decoding="async"`, `loading="lazy"` after the first item).
+  3. **Short description** — 2–3 concise sentences describing the scope, supply, or outcome.
+  4. **Type badges** — 1–3 compact pill badges showing the project type (for example: `Оборудование`, `Поставка`, `Партнёрство`, `Сертификация`) using the brand palette (`#f1f3f6` / `#142236` or `#801019`).
