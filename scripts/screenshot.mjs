@@ -16,8 +16,10 @@ if (process.env.SKIP_SCREENSHOTS === '1') {
 }
 
 const TARGETS = [
-  { file: 'avtoimport-analitika.jpg', url: 'https://auai.kimi.page/' },
+  { file: 'avtoimport-analitika.jpg', url: 'https://autoai.kimi.page/' },
   { file: 'noga-dog.jpg', url: 'https://nogadog.kimi.page/' },
+  { file: 'auai.jpg', url: 'https://auai.kimi.page/' },
+  { file: 'tishedog.jpg', url: 'https://tishedog.kimi.page/' },
 ];
 
 // Идемпотентно: если chromium уже установлен, команда завершается быстро
