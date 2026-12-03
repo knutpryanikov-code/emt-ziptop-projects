@@ -21,7 +21,7 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: process.env.PUBLIC_SITE_ORIGIN || 'https://catalog-mvp.storage.yandexcloud.net',
+  site: process.env.PUBLIC_SITE_ORIGIN || 'https://catalog-mvp.website.yandexcloud.net',
   base: '/проекты',
   output: 'static',
   integrations: [react()],
@@ -54,7 +54,7 @@ export default defineConfig({
 
 ### Targets
 
-- **Stage**: bucket `catalog-mvp`, endpoint `https://storage.yandexcloud.net`, public origin `https://catalog-mvp.storage.yandexcloud.net` (URL: `https://catalog-mvp.storage.yandexcloud.net/проекты`).
+- **Stage**: bucket `catalog-mvp`, endpoint `https://storage.yandexcloud.net`, public origin `https://catalog-mvp.website.yandexcloud.net` (URL: `https://catalog-mvp.website.yandexcloud.net/проекты`).
 - **Production**: bucket `xn--g1acsdbq.xn--p1ai`, endpoint `https://storage.yandexcloud.net`, public origin `https://xn--g1acsdbq.xn--p1ai` (URL: `https://xn--g1acsdbq.xn--p1ai/проекты`).
 - Deploy only to the target explicitly requested by the user.
 
@@ -74,7 +74,7 @@ Publishing the extensionless key `проекты` with `Content-Type: text/html;
 ### Safe deployment algorithm
 
 1. **Build with the target's public origin**:
-   - Stage: `PUBLIC_SITE_ORIGIN=https://catalog-mvp.storage.yandexcloud.net npm run build`
+   - Stage: `PUBLIC_SITE_ORIGIN=https://catalog-mvp.website.yandexcloud.net npm run build`
    - Prod: `PUBLIC_SITE_ORIGIN=https://xn--g1acsdbq.xn--p1ai npm run build`
 2. **Pre-flight checks**:
    - Refuse dotfiles, symlinks, `.map` sourcemaps, and unknown file extensions.
@@ -92,7 +92,7 @@ Publishing the extensionless key `проекты` with `Content-Type: text/html;
 ## 4. Publishing via GitHub Actions
 
 - **Workflow**: `.github/workflows/build-and-deploy.yml` (`build-and-deploy`). Required repository secrets (`S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`) are already configured.
-- **Automatic stage deploy**: every push to `main` installs dependencies, builds with `PUBLIC_SITE_ORIGIN=https://catalog-mvp.website.yandexcloud.net`, and runs `node scripts/deploy.mjs --target stage`.
+- **Automatic prod deploy**: every push to `main` installs dependencies, builds with `PUBLIC_SITE_ORIGIN=https://xn--g1acsdbq.xn--p1ai`, and runs `node scripts/deploy.mjs --target prod` (skipping `stage`).
 - **Manual / production deploy**: in GitHub go to **Actions → build-and-deploy → Run workflow**, select `target: stage` or `target: prod` (and optionally `dry_run: true` to plan without uploading).
 - **Rules**: never commit secrets, never change `base: '/проекты'`, and never add `--delete` or prune flags to `scripts/deploy.mjs`.
 
