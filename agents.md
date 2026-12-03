@@ -88,3 +88,4 @@ Publishing the extensionless key `проекты` with `Content-Type: text/html;
    - Preserve previously uploaded hashed `проекты/_astro/*` files so users with cached HTML do not hit missing chunks.
 5. **Dry-run first**:
    - Provide a `--dry-run` / plan command that checks remote keys (`head-object`) and reports new, changed, and unchanged objects before writing anything.
+- **Shared layout**: always wrap every page in `src/layouts/Layout.astro` (never write a raw `<html>` shell without `Layout.astro`), and never leave `gitkeep` or extensionless placeholder files inside `public/`.
