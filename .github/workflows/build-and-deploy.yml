@@ -8,11 +8,11 @@ on:
       target:
         description: Deployment target
         required: true
-        default: stage
+        default: prod
         type: choice
         options:
-          - stage
           - prod
+          - stage
       dry_run:
         description: Dry-run (plan only)
         required: false
@@ -41,13 +41,13 @@ jobs:
 
       - name: Build
         env:
-          PUBLIC_SITE_ORIGIN: ${{ inputs.target == 'prod' && 'https://xn--g1acsdbq.xn--p1ai' || 'https://catalog-mvp.website.yandexcloud.net' }}
+          PUBLIC_SITE_ORIGIN: ${{ inputs.target == 'stage' && 'https://catalog-mvp.website.yandexcloud.net' || 'https://xn--g1acsdbq.xn--p1ai' }}
         run: npm run build
 
       - name: Deploy to Yandex Object Storage
         env:
           S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
           S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
-          TARGET: ${{ inputs.target || 'stage' }}
+          TARGET: ${{ inputs.target || 'prod' }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: node scripts/deploy.mjs --target "$TARGET" $DRY_RUN
