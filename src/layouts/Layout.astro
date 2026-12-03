@@ -1,0 +1,98 @@
+---
+import T from "../components/T.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: { ru: string; zh: string };
+  description?: { ru: string; zh: string };
+}
+
+const {
+  title,
+  description = {
+    ru: "Совместные русско-китайские проекты от наших партнёров.",
+    zh: "来自我们合作伙伴的中俄合作项目。",
+  },
+} = Astro.props;
+
+const menu = [
+  { label: { ru: "Главная", zh: "首页" }, link: "/" },
+  { label: { ru: "Каталог", zh: "产品目录" }, link: "/каталог" },
+  { label: { ru: "Услуги", zh: "服务" }, link: "/#services" },
+  { label: { ru: "Выставки", zh: "展会" }, link: "/выставки" },
+  { label: { ru: "Проекты", zh: "项目" }, link: "/проекты", current: true },
+  { label: { ru: "Контакты", zh: "联系我们" }, link: "/#контакты" },
+];
+---
+<!doctype html>
+<html lang="ru" data-lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script is:inline>
+    (() => {
+      let lang;
+      try { lang = localStorage.getItem("emt-lang"); } catch {}
+      if (lang !== "ru" && lang !== "zh") lang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "ru";
+      document.documentElement.dataset.lang = lang;
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "ru";
+    })();
+  </script>
+  <meta name="description" content={description.ru} data-ru={description.ru} data-zh={description.zh} />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#801019" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title data-ru={title.ru} data-zh={title.zh}>{title.ru} · ЗИПТОП</title>
+</head>
+<body class="trade-site">
+  <a class="skip-link" href="#main"><T ru="К содержимому" zh="跳转至内容" /></a>
+  <header class="trade-header">
+    <div class="trade-wrap trade-header-inner">
+      <a class="trade-brand" href="/" aria-label="ЗИПТОП">
+        <img src="/ziptop-logo.svg" alt="" width="182" height="53" />
+      </a>
+      <nav aria-label="Главная навигация" data-aria-label-ru="Главная навигация" data-aria-label-zh="主导航">
+        {menu.map((item) => (
+          <a href={item.link} aria-current={item.current ? "page" : undefined}>
+            <T ru={item.label.ru} zh={item.label.zh} />
+          </a>
+        ))}
+      </nav>
+      <div class="trade-head-actions">
+        <button class="trade-language" type="button" data-language-toggle>
+          <span data-lang="ru" lang="zh-CN">中文</span><span data-lang="zh" lang="ru">Русский</span>
+        </button>
+        <a class="trade-button" href="/подключиться"><T ru="Подключиться" zh="申请加入" /></a>
+      </div>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="trade-footer">
+    <div class="trade-wrap trade-footer-inner">
+      <a class="trade-brand" href="/" aria-label="ЗИПТОП">
+        <img src="/ziptop-logo.svg" alt="" width="182" height="53" />
+      </a>
+      <p><T ru="Платформа торговли между Россией и Китаем" zh="中俄跨境贸易服务平台" /></p>
+    </div>
+  </footer>
+  <script>
+    const applyLanguage = (locale: "ru" | "zh") => {
+      document.documentElement.dataset.lang = locale;
+      document.documentElement.lang = locale === "zh" ? "zh-CN" : "ru";
+      const title = document.querySelector("title");
+      if (title?.dataset.ru) title.textContent = `${(locale === "zh" ? title.dataset.zh : title.dataset.ru) || title.dataset.ru} · ЗИПТОП`;
+      const desc = document.querySelector<HTMLMetaElement>("meta[name="description"]");
+      if (desc?.dataset.ru) desc.content = (locale === "zh" ? desc.dataset.zh : desc.dataset.ru) || desc.dataset.ru;
+    };
+    const getLanguage = (): "ru" | "zh" => (document.documentElement.dataset.lang === "zh" ? "zh" : "ru");
+    applyLanguage(getLanguage());
+    for (const button of document.querySelectorAll<HTMLButtonElement>("[data-language-toggle]")) {
+      button.addEventListener("click", () => {
+        const next = getLanguage() === "ru" ? "zh" : "ru";
+        try { localStorage.setItem("emt-lang", next); } catch {}
+        applyLanguage(next);
+      });
+    }
+  </script>
+</body>
+</html>
