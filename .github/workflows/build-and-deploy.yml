@@ -18,6 +18,11 @@ on:
         required: false
         default: false
         type: boolean
+      refresh_screenshots:
+        description: Re-capture all project screenshots
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -42,6 +47,7 @@ jobs:
       - name: Build
         env:
           PUBLIC_SITE_ORIGIN: ${{ inputs.target == 'stage' && 'https://catalog-mvp.website.yandexcloud.net' || 'https://xn--g1acsdbq.xn--p1ai' }}
+          REFRESH_SCREENSHOTS: ${{ inputs.refresh_screenshots && '1' || '0' }}
         run: npm run build
 
       - name: Deploy to Yandex Object Storage
