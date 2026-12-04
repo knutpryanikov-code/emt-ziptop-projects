@@ -169,4 +169,26 @@ export const projects: Project[] = [
     badges: [{ ru: 'Исследование', zh: '研究' }],
     url: 'https://3dflux.kimi.page/',
   },
+  {
+    slug: 'Планировщик-задач',
+    name: { ru: 'Планировщик задач', zh: '任务规划器' },
+    image: '/images/projects/planner.jpg',
+    description: {
+      ru: 'Планировщик задач ЗИПТОП — рабочий инструмент для постановки и контроля задач. Доступ к интерфейсу предоставляется после входа администратора ZIP Market.',
+      zh: 'ZIPTOP 任务规划器——用于安排和跟踪任务的工作工具。ZIP Market 管理员登录后可使用管理界面。',
+    },
+    badges: [{ ru: 'Сервис', zh: '服务' }],
+    url: 'https://зиптоп.рф/каталог/admin/planner/',
+  },
+  {
+    slug: '3D-Бильярд',
+    name: { ru: '3D Бильярд', zh: '3D 台球' },
+    image: '/images/projects/billiard3d.jpg',
+    description: {
+      ru: '3D Бильярд — CLUB No.9: бильярд от первого лица с физикой ударов. Атмосферная интерактивная 3D-игра, которая запускается прямо в браузере.',
+      zh: '3D 台球——CLUB No.9：第一人称物理台球游戏。沉浸式的交互式 3D 体验，可直接在浏览器中游玩。',
+    },
+    badges: [{ ru: 'Игра', zh: '游戏' }],
+    url: 'https://3dbilliard.kimi.page/',
+  },
 ];

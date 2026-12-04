@@ -30,6 +30,8 @@ const TARGETS = [
   { file: 'bankmaxima.jpg', url: 'https://bankmaxima.kimi.page/' },
   { file: 'noema.jpg', url: 'https://noemas.kimi.page/' },
   { file: 'flux3d.jpg', url: 'https://3dflux.kimi.page/' },
+  { file: 'planner.jpg', url: 'https://зиптоп.рф/каталог/admin/planner/' },
+  { file: 'billiard3d.jpg', url: 'https://3dbilliard.kimi.page/' },
 ];
 
 // Идемпотентно: если chromium уже установлен, команда завершается быстро
