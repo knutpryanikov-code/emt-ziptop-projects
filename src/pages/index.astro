@@ -17,7 +17,9 @@ import { projects } from "../data/projects";
         <li class="flex flex-col md:flex-row gap-6 items-start">
           <img
             src={withBase(p.image)}
-            alt={p.name}
+            alt={p.name.ru}
+            data-alt-ru={p.name.ru}
+            data-alt-zh={p.name.zh}
             width="300"
             height="200"
             decoding="async"
@@ -27,14 +29,14 @@ import { projects } from "../data/projects";
           <div>
             <h2 class="text-xl font-bold mb-2">
               {p.slug
-                ? <a href={withBase(`/${p.slug}/`) } class="hover:text-[#801019]">{p.name}</a>
-                : p.name}
+                ? <a href={withBase(`/${p.slug}/`) } class="hover:text-[#801019]"><T ru={p.name.ru} zh={p.name.zh} /></a>
+                : <T ru={p.name.ru} zh={p.name.zh} />}
             </h2>
-            <p class="mb-3 text-[#142236]/75">{p.description}</p>
+            <p class="mb-3 text-[#142236]/75"><T ru={p.description.ru} zh={p.description.zh} /></p>
             <div class="flex flex-wrap items-center gap-2">
               {p.badges.map((b) => (
                 <span class="px-3 py-1 text-xs rounded-full bg-[#142236] text-[#f1f3f6]">
-                  {b}
+                  <T ru={b.ru} zh={b.zh} />
                 </span>
               ))}
               {p.url && (
