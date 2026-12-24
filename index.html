@@ -1,0 +1,219 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOEMAS • Мастерская проектов</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1260px;padding:0 4% 70px;background:#f4f4ee;color:#152e2d;font:16px/1.5 Arial}nav,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav{padding:24px 0}a{color:inherit;text-decoration:none}strong{font-size:23px;letter-spacing:3px;margin-right:auto}header{position:relative;overflow:hidden;background:#103c39;color:white;padding:5%;border-radius:24px}header:after{content:'';position:absolute;width:45%;aspect-ratio:1;right:-7%;top:-20%;background:repeating-radial-gradient(ellipse,#aceda8 0 2px,transparent 3px 15px);transform:skew(-20deg);opacity:.6}h1{font-size:clamp(39px,6vw,78px);line-height:1;letter-spacing:-.045em;margin:25px 0}header>*{position:relative;z-index:1}header p{max-width:58%}h2{margin:36px 0 16px;font-size:30px}button,input,textarea,select,.cta{padding:12px 16px;border:1px solid #cbd6d1;border-radius:12px;font:inherit;max-width:100%}button,.cta{cursor:pointer;background:#143f3c;color:white;border:0}button:hover,.cta{background:#b9f399;color:#153f34}button:disabled{opacity:.5}section{scroll-margin:25px}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(305px,100%),1fr));gap:15px;margin-top:20px}article,.panel,dialog{padding:23px;background:white;border-radius:18px;border:0}article{display:flex;flex-direction:column;gap:12px}article p{flex:auto;color:#536260;font-size:15px;margin:0}small{color:#377568}h3{margin:0;line-height:1.2;font-size:22px}progress{width:100%;height:8px;accent-color:#167f62}textarea,pre{width:100%;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}dialog{width:min(450px,94vw);color:inherit}dialog::backdrop{background:#08262599}dialog>*{width:100%;margin:6px 0}#notice{position:fixed;bottom:12px;left:5%;background:#793122;color:white;border-radius:12px;z-index:5;max-width:90%}#notice:not(:empty){padding:14px}#err{color:#9f3813}@media(max-width:640px){header:after{opacity:.14}header p{max-width:100%}nav{font-size:14px}strong{width:100%}}
+
+.light{background:white;color:#143f3c;padding:12px 16px;border-radius:12px}
+nav a:hover,nav a.active{text-decoration:underline;text-underline-offset:5px}
+article{min-width:0;overflow:hidden;scroll-margin:20px}
+article img{width:calc(100% + 46px);margin:-23px -23px 4px;aspect-ratio:3/2;object-fit:cover}
+article [aria-pressed]{font-size:24px;padding:4px 12px;border:1px solid #cbd6d1;color:#143f3c;background:white}
+article [aria-pressed=true]{background:#b9f399}
+article .cta{flex:1;text-align:center}
+article .cta:hover{background:#143f3c;color:white}
+[hidden]{display:none!important}
+#search{flex:1;min-width:min(100%,240px)}
+label{display:block;margin:10px 0}
+#ideas textarea{display:block;margin-top:5px}
+#ideas small{display:block;margin-bottom:16px}
+@media(max-width:640px){h1{font-size:clamp(30px,8.7vw,39px)}nav{gap:9px}header{padding:7% 5%}}
+</style>
+<nav><strong>NOEMAS</strong><a href="#catalog">Проекты</a><a href="dashboard.html">Воплощатор</a><a href="#catalog" id="favorites">Избранное</a></nav>
+<header><small style="color:#b9f399">МАСТЕРСКАЯ ПРОЕКТОВ　 /　 ПИЛОТ</small><h1>От идеи<br>до первой партии</h1><p>16 проектов для России и Китая. Изучите каталог, сохраните интересные проекты или подготовьте свою идею.</p><div class="row"><a class="cta" href="#catalog">Изучить каталог ↓</a><a class="light" href="#ideas">Описать идею</a></div></header>
+<section id="catalog"><h2>Проекты</h2><div class="row"><input id="search" type="search" aria-label="Поиск по каталогу" placeholder="Поиск по каталогу"><select id="category" aria-label="Направление"><option value="">Все направления</option><option value="doggets">DogGets</option><option value="it">IT и игры</option><option value="fmcg">FMCG</option><option value="biz">Бизнес и исследования</option></select><label><input id="only" type="checkbox"> Только избранное</label></div>
+<p id="empty" hidden>Совпадений нет. <button id="reset">Сбросить фильтры</button></p>
+<div id="grid">
+<article id="nogadog" data-category="doggets">
+  <img src="images/noga-dog.jpg" loading="lazy" alt="">
+  <small>DogGets / Зоогаджет</small>
+  <h3>Нога дог</h3>
+  <p>Нога, о которой мечтает каждая собака (и кошка). Пока вы сидите с чашкой кофе, Йорк ищет, обо что бы потереться. Теперь есть отдельная нога для этого. Чесалка, массажёр и стачиватель когтей — в одном устройстве. Ваши штаны скажут спасибо.</p>
+  <div class="row"><a class="cta" target="_blank" rel="noopener noreferrer" href="https://nogadog.kimi.page/">Смотреть проект ↗</a>
+  <button aria-pressed="false" aria-label="Избранное • Нога дог">☆</button></div>
+</article>
+<article id="autoimport" data-category="it">
+  <img src="images/avtoimport-analitika.jpg" loading="lazy" alt="">
+  <small>IT / Автобизнес</small>
+  <h3>АвтоИмпорт Аналитика</h3>
+  <p>АвтоИмпорт Аналитика — выгоден ли привоз авто из-за рубежа. Аналитика рентабельности ввоза автомобилей в РФ и сравнение цен на внутреннем рынке.</p>
+  <div class="row"><a class="cta" target="_blank" rel="noopener noreferrer" href="https://autoai.kimi.page/">Смотреть проект ↗</a>
+  <button aria-pressed="false" aria-label="Избранное • АвтоИмпорт Аналитика">☆</button></div>
+</article>
+<article id="lots" data-category="it">
+  <img src="images/auai.jpg" loading="lazy" alt="">
+  <small>IT / Торги</small>
+  <h3>Аукцион-Аналитик</h3>
+  <p>Аукцион-Аналитик — выгоден ли выкуп авто с торгов. Аналитика лотов с аукционов: расчёт маржи по моделям, годам и городам, вердикт по каждому лоту с учётом доставки и всех затрат.</p>
+  <div class="row"><a class="cta" target="_blank" rel="noopener noreferrer" href="https://auai.kimi.page/">Смотреть проект ↗</a>
+  <button aria-pressed="false" aria-label="Избранное • Аукцион-Аналитик">☆</button></div>
+</article>
+<article id="tishedog" data-category="doggets">
+  <img src="images/tishedog.jpg" loading="lazy" alt="">
+  <small>DogGets / Умный лежак</small>
+  <h3>ТишеДОГ</h3>
+  <p>ТишеДОГ — умный лежак для собак, которые храпят. Комфортный сон для питомца и тишина для хозяина.</p>
+  <div class="row"><a class="cta" target="_blank" rel="noopener noreferrer" href="https://tishedog.kimi.page/">Смотреть проект ↗</a>
+  <button aria-pressed="false" aria-label="Избранное • ТишеДОГ">☆</button></div>
+</article>
+<article id="umnikum" data-category="fmcg">
+  <img src="images/umnik.jpg" loading="lazy" alt="">
+  <small>FMCG / Ноотроп</small>
+  <h3>Умник без кофеина</h3>
+  <p>Умник без кофеина (УМНИКУМ) — ноотропный напиток для концентрации и ясности ума. Ровная энергия без кофеина, нервозности и откатов.</p>
+  <div class="row"><a class="cta" target="_blank" rel="noopener noreferrer" href="https://umnik.kimi.page/">Смотреть проект ↗</a>
+  <button aria-pressed="false" aria-label="Избранное • Умник без кофеина">☆</button></div>
+</article>
+<article id="ziptop" data-category="biz">
+  <img src="images/ziptop-eco.jpg" loading="lazy" alt="">
+  <small>B2B / ВЭД Китай</small>
+  <h3>ZIPTOP Эко-система</h3>
+  <p>ZIPTOP Эко-система — каталог запчастей для бытовой техники в Новосибирске. Единая экосистема проектов и сервисов ЗИПТОП.</p>
+  <div class="row"><a class="cta" target="_blank" rel="noopener noreferrer" href="https://ziptop.kimi.page/">Смотреть проект ↗</a>
+  <button aria-pressed="false" aria-label="Избранное • ZIPTOP Эко-система">☆</button></div>
+</article>
+<article id="club" data-category="biz">
+  <img src="images/billiard.jpg" loading="lazy" alt="">
+  <small>Офлайн / Клуб</small>
+  <h3>Бильярд Премиум</h3>
+  <p>Бильярд Премиум — инвестиционная презентация бильярдного клуба. Концепция, экономика и потенциал премиального клуба.</p>
+  <div class="row"><a class="cta" target="_blank" rel="noopener noreferrer" href="https://billiard.kimi.page/">Смотреть проект ↗</a>
+  <button aria-pressed="false" aria-label="Избранное • Бильярд Премиум">☆</button></div>
+</article>
+<article id="stilla" data-category="fmcg">
+  <img src="images/rasslabletik.jpg" loading="lazy" alt="">
+  <small>FMCG / Антистресс</small>
+  <h3>Расслаблетик</h3>
+  <p>Расслаблетик (ШТИЛЬ · STILLA) — будь спокоен и продуктивен. Спокойствие и фокус без потери эффективности.</p>
+  <div class="row"><a class="cta" target="_blank" rel="noopener noreferrer" href="https://shtill.kimi.page/">Смотреть проект ↗</a>
+  <button aria-pressed="false" aria-label="Избранное • Расслаблетик">☆</button></div>
+</article>
+<article id="vitamin" data-category="fmcg">
+  <img src="images/vitamin.jpg" loading="lazy" alt="">
+  <small>Здоровье / Ритм</small>
+  <h3>AI-OS-VITAMIN</h3>
+  <p>AI-OS-VITAMIN — ритм, в котором работает твой день. Операционная система дня: энергия, фокус и распорядок.</p>
+  <div class="row"><a class="cta" target="_blank" rel="noopener noreferrer" href="https://kodex.kimi.page/">Смотреть проект ↗</a>
+  <button aria-pressed="false" aria-label="Избранное • AI-OS-VITAMIN">☆</button></div>
+</article>
+<article id="vitamin2" data-category="fmcg">
+  <img src="images/vitamin2.jpg" loading="lazy" alt="">
+  <small>Система дня 4x</small>
+  <h3>AI-OS-VITAMIN2</h3>
+  <p>AI-OS-VITAMIN2 — система дня в 4 банках. Обновлённая версия витаминной AI-OS: полный цикл поддержки дня.</p>
+  <div class="row"><a class="cta" target="_blank" rel="noopener noreferrer" href="https://ritmus.kimi.page/">Смотреть проект ↗</a>
+  <button aria-pressed="false" aria-label="Избранное • AI-OS-VITAMIN2">☆</button></div>
+</article>
+<article id="mirror" data-category="biz">
+  <img src="images/marsai.jpg" loading="lazy" alt="">
+  <small>DeepTech / R&amp;D</small>
+  <h3>Зеркальная жизнь и AI</h3>
+  <p>Зеркальная жизнь и AI — вторая хиральность: Марс как естественный биоконтинент. Исследовательский проект о зеркальной биологии и AI.</p>
+  <div class="row"><a class="cta" target="_blank" rel="noopener noreferrer" href="https://marsai.kimi.page/">Смотреть проект ↗</a>
+  <button aria-pressed="false" aria-label="Избранное • Зеркальная жизнь и AI">☆</button></div>
+</article>
+<article id="maxima" data-category="biz">
+  <img src="images/bankmaxima.jpg" loading="lazy" alt="">
+  <small>Финтех / РКО и ВЭД</small>
+  <h3>Банк Максима</h3>
+  <p>Банк Максима — финансовая надёжность для бизнеса. РКО, ВЭД и банковские гарантии для компаний.</p>
+  <div class="row"><a class="cta" target="_blank" rel="noopener noreferrer" href="https://bankmaxima.kimi.page/">Смотреть проект ↗</a>
+  <button aria-pressed="false" aria-label="Избранное • Банк Максима">☆</button></div>
+</article>
+<article id="noema" data-category="it">
+  <img src="images/noema.jpg" loading="lazy" alt="">
+  <small>GameDev / EdTech</small>
+  <h3>NOEMA Игра об AGI+UDI</h3>
+  <p>NOEMA — игра об AGI и UDI. «Протокол изобилия»: интерактивное исследование искусственного интеллекта и универсального базового дохода.</p>
+  <div class="row"><a class="cta" target="_blank" rel="noopener noreferrer" href="https://noemas.kimi.page/">Смотреть проект ↗</a>
+  <button aria-pressed="false" aria-label="Избранное • NOEMA Игра об AGI+UDI">☆</button></div>
+</article>
+<article id="flux" data-category="it">
+  <img src="images/flux3d.jpg" loading="lazy" alt="">
+  <small>R&amp;D / 3D Софт</small>
+  <h3>3D FLUX MATRIX</h3>
+  <p>3D FLUX MATRIX — от материалов к устройствам. Интерактивная 3D-визуализация технологической цепочки FLUX.</p>
+  <div class="row"><a class="cta" target="_blank" rel="noopener noreferrer" href="https://3dflux.kimi.page/">Смотреть проект ↗</a>
+  <button aria-pressed="false" aria-label="Избранное • 3D FLUX MATRIX">☆</button></div>
+</article>
+<article id="planner" data-category="it">
+  <img src="images/planner.jpg" loading="lazy" alt="">
+  <small>B2B SaaS</small>
+  <h3>Планировщик задач</h3>
+  <p>Планировщик задач ЗИПТОП — рабочий инструмент для постановки и контроля задач. Доступ к интерфейсу предоставляется после входа администратора ZIP Market.</p>
+  <div class="row"><a class="cta" target="_blank" rel="noopener noreferrer" href="https://зиптоп.рф/каталог/admin/planner/">Смотреть проект ↗</a>
+  <button aria-pressed="false" aria-label="Избранное • Планировщик задач">☆</button></div>
+</article>
+<article id="pool" data-category="it">
+  <img src="images/billiard3d.jpg" loading="lazy" alt="">
+  <small>Web 3D Игра</small>
+  <h3>3D Бильярд</h3>
+  <p>3D Бильярд — CLUB No.9: бильярд от первого лица с физикой ударов. Атмосферная интерактивная 3D-игра, которая запускается прямо в браузере.</p>
+  <div class="row"><a class="cta" target="_blank" rel="noopener noreferrer" href="https://3dbilliard.kimi.page/">Смотреть проект ↗</a>
+  <button aria-pressed="false" aria-label="Избранное • 3D Бильярд">☆</button></div>
+</article>
+</div></section>
+<section id="ideas"><h2>Черновик идеи</h2><div class="panel">
+<small>Черновик остаётся в этом браузере. Скачайте его, чтобы поделиться идеей.</small>
+<label>Для кого проект и какую проблему он решает?<textarea rows="3" id="problem"></textarea></label>
+<label>Что вы предлагаете?<textarea rows="3" id="solution"></textarea></label>
+<label>Какие ресурсы нужны для первого шага?<textarea rows="3" id="resources"></textarea></label>
+<button id="download" disabled>Скачать черновик</button></div></section>
+<div id="notice" role="status"></div>
+<script>
+const $ = id => document.getElementById(id)
+const cards = [...document.querySelectorAll('article')]
+function read(key) {
+  try { return localStorage.getItem('noemas.' + key) || '' } catch { return '' }
+}
+function save(key, text) {
+  try { localStorage.setItem('noemas.' + key, text) }
+  catch { $('notice').textContent = 'Хранение в браузере недоступно. Скачайте черновик перед выходом.' }
+}
+const saved = new Set(read('stars').split(',').filter(Boolean))
+function render() {
+  const query = $('search').value.toLowerCase().trim()
+  const category = $('category').value
+  for (const card of cards) {
+    const star = saved.has(card.id)
+    const button = card.querySelector('button')
+    button.setAttribute('aria-pressed',String(star))
+    button.textContent = star ? '★' : '☆'
+    card.hidden = ($('only').checked && !star) ||
+      (category && category !== card.dataset.category) ||
+      !card.textContent.toLowerCase().includes(query)
+  }
+  $('empty').hidden = cards.some(card => !card.hidden)
+  $('favorites').classList.toggle('active',$('only').checked)
+}
+for (const card of cards) {
+  card.querySelector('button').onclick = () => {
+    if (saved.has(card.id)) saved.delete(card.id)
+    else saved.add(card.id)
+    save('stars',[...saved].join(','))
+    render()
+  }
+}
+for (const id of ['search','category','only']) $(id).oninput = render
+function reset(only) {
+  $('search').value = $('category').value = ''
+  $('only').checked = only
+  render()
+}
+$('reset').onclick = () => reset(false)
+document.querySelectorAll('a[href="#catalog"]').forEach(a => a.onclick = () => reset(a.id === 'favorites'))
+render()
+const fields = [...document.querySelectorAll('#ideas textarea')]
+function update() { $('download').disabled = !fields.some(field => field.value.trim()) }
+for (const field of fields) {
+  field.value = read(field.id)
+  field.oninput = () => { save(field.id,field.value); update() }
+}
+update()
+$('download').onclick = () => {
+  const text = fields.map(f => f.parentElement.textContent + '\n' + f.value).join('\n\n')
+  const link = document.createElement('a')
+  link.download = 'NOEMAS.txt'
+  link.href = URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}))
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href),1000)
+}
+</script></html>
